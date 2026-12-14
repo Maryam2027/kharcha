@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover lets us respect the iPhone notch and home bar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Expense and Income Tracker</title>
+  <meta name="theme-color" content="#0c4a3c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kharcha Tracker</h1>
+    <button type="button" id="whoButton" class="chip" hidden></button>
+  </header>
+
+  <main>
+    <noscript><p>Turn on JavaScript to use this app.</p></noscript>
+    <p id="notice" class="message" role="status"></p>
+
+    <!-- Screen 1: home -->
+    <section id="screen-home" class="screen" hidden>
+      <div class="passbook">
+        <div>Balance<div id="balance" class="balance-value"></div></div>
+        <div class="meter" aria-hidden="true"><div id="spentBar"></div></div>
+        <p id="spentText"></p>
+        <div class="flows">
+          <div>Income<div id="totalIncome" class="total"></div></div>
+          <div>Expenses<div id="totalExpenses" class="total"></div></div>
+        </div>
+      </div>
+      <label>Show month
+        <select id="monthFilter"></select>
+      </label>
+      <p class="reminder">Your data is stored only on this device.
+        <button type="button" class="link" data-screen="profiles">Back it up</button></p>
+      <div class="panel">
+        <h2>Transactions</h2>
+        <p id="emptyMessage">No transactions yet. Tap Add to record your first one.</p>
+        <ul id="list"></ul>
+      </div>
+    </section>
+
+    <!-- Screen 2: add or edit -->
+    <section id="screen-add" class="screen panel" hidden>
+      <h2 id="formTitle">Add transaction</h2>
+      <label>Type
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </label>
+      <label>Amount (PKR)
+        <input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0">
+      </label>
+      <label>Category <select id="category"></select></label>
+      <label>Date <input id="date" type="date"></label>
+      <label>Note (optional) <input id="note" maxlength="200"></label>
+      <p id="error" class="message" role="alert"></p>
+      <button type="button" id="saveButton" class="primary">Add</button>
+      <button type="button" id="cancelButton" hidden>Cancel edit</button>
+    </section>
+
+    <!-- Screen 3: charts -->
+    <section id="screen-charts" class="screen" hidden>
+      <div class="panel">
+        <h2>Expenses by category</h2>
+        <p id="chartMonth" class="muted"></p>
+        <p id="pieEmpty">No expenses to chart yet.</p>
+        <div id="pieBox" class="chart-box">
+          <canvas id="pieChart" role="img" aria-label="Pie chart of expenses by category"></canvas>
+        </div>
+        <ul id="pieLegend" class="legend"></ul>
+      </div>
+      <div class="panel">
+        <h2>Monthly income vs expense (PKR)</h2>
+        <p id="barEmpty"></p>
+        <div id="barBox" class="chart-box">
+          <canvas id="barChart" role="img" aria-label="Bar chart of income and expenses per month"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: profiles and backup -->
+    <section id="screen-profiles" class="screen" hidden>
+      <div class="panel">
+        <h2>Profiles</h2>
+        <p class="muted">No passwords: anyone using this phone can open any profile.</p>
+        <ul id="profileList"></ul>
+        <label>New profile name <input id="profileName" maxlength="40" autocomplete="off"></label>
+        <button type="button" id="createButton" class="primary">Create profile</button>
+        <p id="profileMessage" class="message" role="alert"></p>
+      </div>
+      <div class="panel" id="backupPanel">
+        <h2>Backup</h2>
+        <p class="muted">Data is stored only on this device. Clearing browser data erases it, so export a copy now and then.</p>
+        <button type="button" id="exportButton">Export CSV</button>
+        <button type="button" id="importButton">Import CSV</button>
+        <input type="file" id="importFile" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel" hidden>
+        <p id="backupMessage" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav" hidden>
+    <button type="button" data-screen="home">Home</button>
+    <button type="button" data-screen="add" class="add">＋ Add</button>
+    <button type="button" data-screen="charts">Charts</button>
+    <button type="button" data-screen="profiles">Profiles</button>
+  </nav>
+
+  <!-- Chart.js is a local file, so charts work offline -->
+  <script src="chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
